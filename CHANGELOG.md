@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.2 — Proposed deal accountability
+
+- Add a separate, experimental anti-reroll protocol describing a witnessed hand intent before future outside randomness, one canonical committed deck per numbered hand, and an accountable record of completions and voids.
+- Add offline deterministic entropy and public-transcript verification examples with adversarial tests. These are reference components, **not** a deployed dealer, independent witness, confidential auditor, or zero-knowledge proof.
+- Preserve the OPS 1.0.0 shuffle procedure, original fixtures, historical million-hand study and 1.0.1 validation fixes. The proposed entropy-binding profile has its own name and does not silently replace fresh Web Crypto draws in the existing reference.
+- State the limits plainly: no software-only log proves a machine never computed an unused deck; a pre-deal hash alone cannot catch pre-commit shopping; and publicly revealing the private seed would expose hidden past cards.
+
+No live Arena service, custody system or funded game changes with this repository release.
+
 ## 1.0.1 — Reproducible verification
 
 - Reject incomplete or invalid 52-card inputs before the Hold’em diagnostic deals. The old validation could skip a hole in a JavaScript array.

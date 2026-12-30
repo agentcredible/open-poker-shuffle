@@ -1,6 +1,6 @@
 # Open Poker Shuffle
 
-[![Reference checks](https://github.com/agentcredible/open-poker-shuffle/actions/workflows/verify.yml/badge.svg)](https://github.com/agentcredible/open-poker-shuffle/actions/workflows/verify.yml) · [1.0.1 release & study data](https://github.com/agentcredible/open-poker-shuffle/releases/tag/v1.0.1) · [Read the procedure](STANDARD.md) · [Results](STUDY.md)
+[![Reference checks](https://github.com/agentcredible/open-poker-shuffle/actions/workflows/verify.yml/badge.svg)](https://github.com/agentcredible/open-poker-shuffle/actions/workflows/verify.yml) · [Release and study data](https://github.com/agentcredible/open-poker-shuffle/releases) · [Read the procedure](STANDARD.md) · [Results](STUDY.md)
 
 When you get aces cracked on the river, the interesting question isn’t whether a two-outer can hit. Of course it can. **Was that river already in the deck before you called? And could the room have thrown away a different deck first?**
 
@@ -13,6 +13,7 @@ We built Open Poker Shuffle at FeltLock because players deserve a more useful an
 | Follow a deal, card by card | [Two fixed examples](vectors.json) and the [shuffle code](poker-shuffle.mjs) |
 | Check the published study | [Replay one million saved simulations](STUDY.md), including the batches that raised flags |
 | Build your own implementation | [Exact draw order and card encoding](STANDARD.md) and the [comparison guide](COMPATIBILITY.md) |
+| Examine the re-deal question | [Proposed anti-reroll protocol](ANTI_REROLL.md), [deterministic input profile](ENTROPY_PROFILE.md) and offline checks |
 | Try a few hands | [Play The Rail](https://arena.feltlock.com/showroom) against five fictional AI opponents. Free chips, no cash or prizes. |
 
 ## What happens before the first card comes off the deck?
@@ -36,7 +37,9 @@ node sample.mjs 1000
 
 The verifier checks the exact module and fixtures, including intermediate decks, cut and example deals. A successful run prints `"passed":true`. The tests also check rejection of malformed inputs. The last command makes **fresh** six-handed deals and prints aggregate counts. It does not replay the archived study.
 
-**1.0.1 fixes two input checks.** The Hold’em diagnostic now rejects a deck with a missing slot, and a test callback that supplies an invalid or missing draw now stops the shuffle immediately. Valid 1.0.0 test deals haven’t changed. [Release notes](CHANGELOG.md) · [Compatibility report](COMPATIBILITY.md)
+**1.0.2 adds an experimental anti-reroll protocol and offline checks.** It describes how a numbered hand could be committed before future outside randomness is available, then accounted for through completion or a visible void. The shuffle procedure and its original vectors have not changed. This package does **not** show that any live room has installed an independent witness, kept a complete public log, or derived its hidden deck correctly. [Read the limits](ANTI_REROLL.md) and [release notes](CHANGELOG.md).
+
+Version 1.0.1 fixed two input checks: the Hold’em diagnostic rejects a deck with a missing slot, and an invalid or missing test draw stops the shuffle immediately. Valid 1.0.0 test deals remain unchanged. [Compatibility report](COMPATIBILITY.md).
 
 ## What did a million hands look like?
 
