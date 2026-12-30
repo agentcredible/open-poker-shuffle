@@ -2,7 +2,7 @@
 // below is quoted, not inferred from a partial view of each simulated deck.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {closeSync, constants, fstatSync, openSync, readSync} from 'node:fs';
+import {closeSync, constants, fstatSync, openSync, readFileSync, readSync} from 'node:fs';
 import {createInterface} from 'node:readline';
 import {createGunzip} from 'node:zlib';
 
@@ -78,22 +78,18 @@ async function recount(path) {
   }
   assert.equal(totalHands, 1_000_000);
   assert.equal(batch, batches.length);
-  return {
-    schemaVersion: 1, totalHands, synthetic: true,
-    method: 'Offline Hold’em simulation. One tracked seat (seat 0) per deal, with 2, 6 or 8 seats and a rotating button. The check/call policy runs every board to the river. Together counts only hole and board cards. Positions follow deal order within each group; columns follow suits.',
-    completedAt: '2026-11-23T18:32:00.868Z',
-    shuffleSourceSha256: '6569d14b3ddc93ff051d939491cf35257b5940f68e87db08c7cd1f8afd7b983f',
-    handData: {sha256, bytes, records: totalHands},
-    suits, counts, positions, seats,
-    statisticalChecks: {
-      evaluated: 62, flags: [], familyAlpha: 0.01, batchesEvaluated: 11,
-      flaggedBatches: [
-        {index: 6, flags: ['card-at-position-49']},
-        {index: 7, flags: ['card-at-position-44']},
-      ],
-    },
-    caveat: 'The original full-deck study flagged 0 of 62 pooled checks. Individual batches 6 and 7 flagged positions 49 and 44, respectively. This recount verifies the sample file and counts suits, not those historical tests, the randomness source or any live deal.',
-  };
+  const archive = readFileSync(new URL('./sample.json', import.meta.url));
+  assert.equal(createHash('sha256').update(archive).digest('hex'),
+    'e1098893b1badd19319c512242f3109cda49c5257595e5fa0d7fe6989fabf9e0', 'Unexpected historical report');
+  const historical = JSON.parse(archive);
+  const computed = {totalHands, handData: {sha256, bytes, records: totalHands}, suits, counts, positions, seats};
+  for (const [key, value] of Object.entries(computed)) {
+    assert.deepEqual(value, historical[key], 'Recount mismatch: ' + key);
+  }
+  // Retain the original report fields for existing consumers. Only the values
+  // above were derived from the abbreviated record. Never call a quote a test.
+  return {...historical, ...computed, matched: true, computedFields: Object.keys(computed),
+    scope: 'Hand archive only. statisticalChecks is historical metadata, NOT computed here. Use study.mjs for the full replay.'};
 }
 
 if (process.argv.length !== 3) {

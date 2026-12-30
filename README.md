@@ -1,54 +1,57 @@
-# Open Poker Shuffle 1.0.0
+# Open Poker Shuffle
 
-Poker players should not have to take “our RNG is fair” on faith. A badge in a lobby says little about which procedure actually made a deck, whether another implementation gets the same answer, or whether a room can quietly reject a deal it dislikes.
+[![Reference checks](https://github.com/agentcredible/open-poker-shuffle/actions/workflows/verify.yml/badge.svg)](https://github.com/agentcredible/open-poker-shuffle/actions/workflows/verify.yml) · [1.0.1 release & study data](https://github.com/agentcredible/open-poker-shuffle/releases/tag/v1.0.1) · [Read the procedure](STANDARD.md) · [Results](STUDY.md)
 
-This repository publishes FeltLock's proposed, MIT-licensed shuffle profile: the source, exact test vectors, a written procedure, an offline verifier, and the limits of those checks. We want an inspectable, reproducible shuffle to become an expectation for online poker operators—not a marketing phrase. Rooms can adopt the profile, port it, or challenge it in public. This is a proposal, **not** an adopted industry standard or a certification of any live room, including ours.
+When you get aces cracked on the river, the interesting question isn’t whether a two-outer can hit. Of course it can. **Was that river already in the deck before you called? And could the room have thrown away a different deck first?**
 
-## How a deck is made
+We built Open Poker Shuffle at FeltLock because players deserve a more useful answer than “trust our RNG.” We want online poker rooms to publish the procedure they use, give other developers a way to reproduce it, and show what connects that code to the table. This is our proposed open standard. It’s free to implement, inspect and challenge under the [MIT license](LICENSE).
 
-Each deal starts with a fresh, ordered 52-card deck. The procedure does not consult player identities, betting action, previous hands, desired runouts, or whether the result would be “exciting.” It completes one shuffle per deal; valid decks are not rerolled based on their outcome.
+## Start with the evidence
 
-1. **Draw without modulo bias.** The reference gets cryptographically strong 32-bit words from Web Crypto, rejects out-of-range words, then maps a valid word into the needed range. If entropy or validation fails, the deal must abort rather than use a predictable fallback.
-2. **Uniformly permute the deck.** Fisher–Yates makes one bounded choice at each position. Given independent, unbiased choices, every one of the 52! deck orders has equal probability. This is the mathematical basis for uniformity.
-3. **Model seven riffles, then cut.** Each Gilbert–Shannon–Reeds pass splits the current deck with 52 coin-flip-style draws and interleaves the packets proportionally while keeping each packet's internal order. Every pass uses the previous pass's deck. A final nontrivial cut moves 1–51 top cards to the bottom. These card-agnostic operations preserve an already-uniform deck and model a style of physical shuffle. **Seven riffles alone do not guarantee exact uniformity.**
-4. **Deal from that order.** The included Hold'em diagnostic deals two cards per seat clockwise and burns before flop, turn, and river. It is not a betting, payout, or live-game engine.
+| If you want to… | Start here |
+| --- | --- |
+| Follow a deal, card by card | [Two fixed examples](vectors.json) and the [shuffle code](poker-shuffle.mjs) |
+| Check the published study | [Replay one million saved simulations](STUDY.md), including the batches that raised flags |
+| Build your own implementation | [Exact draw order and card encoding](STANDARD.md) and the [comparison guide](COMPATIBILITY.md) |
+| Try a few hands | [Play The Rail](https://arena.feltlock.com/showroom) against five fictional AI opponents. Free chips, no cash or prizes. |
 
-The precise card encoding, draw order, packet rules, cuts, and failure behavior are in [STANDARD.md](STANDARD.md). No suit correction, player weighting, runout replacement, streak control, or action-inducing deck selection belongs in this profile.
+## What happens before the first card comes off the deck?
 
-## Check the reference yourself
+1. **Start fresh.** The reference starts with the same 52 cards every hand. No player name, stack, betting history or previous result is an input. The procedure forbids shopping for a deck that creates more action.
+2. **Give each order the same chance.** Web Crypto supplies 32-bit random numbers. For a choice among 52 cards, the range of those numbers doesn’t divide evenly by 52. The code discards the small leftover range before taking the remainder. That rejects a number, never a completed deal. Fisher–Yates then fills the deck by picking from the remaining cards. Given independent, uniform choices, every one of the 52! orders is equally likely.
+3. **Riffle seven times.** Each pass starts from the previous deck. It makes a split using 52 coin-flip draws and interleaves two packets in order. With 10 cards left on the left and 30 on the right, the next card comes from the left with probability 10/40. That’s the Gilbert–Shannon–Reeds model, not a perfect alternating weave.
+4. **Cut once and deal in order.** Move 1 to 51 cards from the top to the bottom. The Hold’em diagnostic deals two clockwise rounds, burns one, deals the flop, burns one for the turn and one for the river. Heads-up, the big blind gets the first card.
 
-Use a clean directory and Node.js 24 or later. No packages, accounts, API keys, or network access are required. Read the files before running them. Compare the SHA-256 of poker-shuffle.mjs with a separately obtained trusted digest if available. The reference module for this version is:
+**Why seven riffles if the deck is already uniform?** They model a familiar physical procedure. They move positions without looking at the cards, so they preserve an already uniform order. They add work, not a stronger uniformity guarantee. Seven riffles alone from a sorted deck would not give the same guarantee. See [timings and tradeoffs](COMPATIBILITY.md).
 
-    6569d14b3ddc93ff051d939491cf35257b5940f68e87db08c7cd1f8afd7b983f
+## Check a copy in under a minute
 
-    node verify.mjs
+Download the source from the release, unzip it and open a terminal in that directory. Review the code first. The tools use Node.js 24 or later, with no package install, account, API key or network connection needed after downloading the files.
 
-A zero exit status and "passed":true mean this copy passed the reference tests. The two deterministic test tapes check intermediate decks after all seven riffles, the cut, and example deals with 2, 6, and 8 seats. Their simple fixture generator is **only** for comparing implementations; never use its seeds in a real game. A hash bundled with a download detects changes but is not an independent signature. Never run untrusted vendor submissions inside a poker server; compare their public test outputs in isolation.
+```sh
+node verify.mjs
+node --test
+node sample.mjs 1000
+```
 
-## What the million-hand study observed
+The verifier checks the exact module and fixtures, including intermediate decks, cut and example deals. A successful run prints `"passed":true`. The tests also check rejection of malformed inputs. The last command makes **fresh** six-handed deals and prints aggregate counts. It does not replay the archived study.
 
-    node sample.mjs 1000
+**1.0.1 fixes two input checks.** The Hold’em diagnostic now rejects a deck with a missing slot, and a test callback that supplies an invalid or missing draw now stops the shuffle immediately. Valid 1.0.0 test deals haven’t changed. [Release notes](CHANGELOG.md) · [Compatibility report](COMPATIBILITY.md)
 
-That command runs fresh synthetic six-player Hold'em deals locally; only aggregate counts leave memory. The historical [sample.json](sample.json) is a separate offline study of **one million synthetic deals**, not customer hands or the result to expect on every run. It tracked one seat across 2-, 6-, and 8-seat tables and ran every board to the river. Its two million hole cards were near 500,000 per suit; five million board cards were near 1.25 million per suit.
+## What did a million hands look like?
 
-None of the 62 pooled statistical checks flagged at the study's stated family threshold. **Two individual batches did flag card-position checks**; those observations are disclosed in the report, not hidden. The original 27.6 MB simulated corpus is not in this repository. Its hash is recorded, and `node recount.mjs shuffle-hands.jsonl.gz` can recount suit frequencies if you separately have the corpus; it does not rerun the historical full-deck tests.
+We tracked one seat across 2-, 6- and 8-handed simulations. Its pocket aces appeared **4,518 times**; the mathematical expectation is about **4,525**. It made 36 royal flushes by the river, counting the best five cards available to that seat. Every board ran out, including hands a human might have folded.
 
-A million-hand sample is useful evidence to inspect and extend, but it cannot prove that a live dealer has sound entropy, ran this build for a particular hand, protected hidden cards, or never rerolled a deck.
+Across all one million deals, none of 62 pooled checks flagged. Two individual batches flagged a card-position check each, and one batch had too few observations for a separate check. We kept all three exceptions. [Download both original archives and recompute the analysis](STUDY.md).
 
-## Make evidence normal in online poker
+The dataset came from the original 1.0.0 code. Version 1.0.1 reproduces its results from saved records; it does not recreate its random inputs or claim these were customer hands.
 
-Implement the profile in your own language and compare [vectors.json](vectors.json) at every intermediate step—not only the final hand. Report the version, source hash, runtime, fixture IDs, mismatches, and independent review method. No vendor membership is required. A successful reproduction verifies a calculation, **not** what ran on a particular server.
+## What should a room show its players?
 
-A credible live-room claim also needs independent review of its entropy, build and deployment provenance, one-deal/no-reroll enforcement, hidden-card isolation, and audit records. Operators should publish what they actually run and any deviations. Players should be able to ask for that evidence without being asked to trust a logo.
+Ask which build ran, who independently checked its source of randomness, what prevents rerolls, and how incomplete hands are accounted for. Ask who can see the stub, mucked cards and future board. A matching test vector answers a narrower question: did the implementation produce the same result on known inputs? That is useful, but **no live room is certified by this repository**, including ours.
 
-If you find a flaw, open an issue with the profile version, source hash, fixture ID, environment, and a minimal reproducer. Do not post live secrets or identifiable player histories.
+Operators: publish your revision, comparison results, review scope and deviations. Keep the full deck, pass history and random draws on the trusted dealer. Never use deterministic fixtures to deal a live game. The diagnostic exposes all hands and does not implement betting or payouts. [Report a problem safely](SECURITY.md).
 
-Keep random tapes, pass orders, private cards and undealt decks out of client APIs, logs, telemetry and public tests. Never use a fixture seed, user-supplied RNG or predictable fallback to deal a real game. The exported dealHoldem function is a diagnostic, not a live game engine, and prepareShuffle returns intermediate data for a trusted process only.
+If you’re more interested in playing a hand than reading JavaScript, [sit down at The Rail](https://arena.feltlock.com/showroom). To record a session, review a decision or cut a clip, use [FeltLock Recorder & Creator](https://feltlock.com/). The demo is not a fairness audit.
 
-## Play a free-chip hand, then review your own play
-
-Want to play rather than stare at a test vector? [The Rail](https://arena.feltlock.com/showroom) offers free-chip hands against fictional AI characters, with no cash or prizes. It is an experience demo, **not** an independent fairness audit. [FeltLock Recorder & Creator](https://feltlock.com/) helps you record and review your own poker sessions; it is a separate product, not a cash-poker site.
-
-## License and versioning
-
-The [MIT license](LICENSE) covers this shuffle kit, not the rest of Arena, its branding, or player data. The [versioned 1.0.0 ZIP](https://arena.feltlock.com/assets/open-shuffle/v1/open-poker-shuffle-1.0.0.zip) is frozen; explanatory prose on this repository's `main` branch may improve without changing that artifact. Compare source hashes and release versions when assessing a particular implementation.
+The license covers this kit, not the rest of Arena, its branding or any player data. [SHA256SUMS](SHA256SUMS) lets you check the package files; a checksum delivered with the same download isn’t an independent signature.

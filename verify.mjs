@@ -6,7 +6,7 @@ import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
 import {Worker, isMainThread, workerData} from 'node:worker_threads';
 
-const sourceSha256 = '6569d14b3ddc93ff051d939491cf35257b5940f68e87db08c7cd1f8afd7b983f';
+const sourceSha256 = 'ac1b67bce1969a97d9720648cd3183d68dedb94592ce467793f92ddce89556c5';
 const vectorSha256 = 'c84d58522506aad1d2079e1cbc1bc9b76d44fa6ccb533fbc6e0903b73b758ea6';
 function pinned(file, digest) {
   const bytes = readFileSync(new URL(file, import.meta.url));
@@ -115,6 +115,16 @@ function checkExtremes() {
   }
 }
 
+function checkValidation() {
+  const deck = [...canonical];
+  delete deck[0];
+  assert.throws(() => dealHoldem(deck, 6), /Invalid deck/);
+  const truncated = fixtures.vectors[0].draws.slice(0, -1);
+  let next = 0;
+  assert.throws(() => prepareShuffle(() => truncated[next++]), /Invalid draw/);
+  assert.equal(next, bounds.length);
+}
+
 function checkRejectionInWorker() {
   // Never change the main thread's entropy provider. Feed whole uint32 words;
   // the first two must be discarded, including the exact rejection threshold.
@@ -149,6 +159,7 @@ if (!isMainThread) {
   assert.deepEqual(fixtures.vectors.map(v => v.seed), [17, 20261229]);
   for (const vector of fixtures.vectors) checkVector(vector);
   checkExtremes();
+  checkValidation();
   const worker = new Worker(new URL(import.meta.url), {workerData: 'shuffle-v1-bounded-test'});
   const [code] = await once(worker, 'exit');
   assert.equal(code, 0);

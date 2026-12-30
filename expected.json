@@ -1,0 +1,483 @@
+{
+  "studySourceSha256": "6569d14b3ddc93ff051d939491cf35257b5940f68e87db08c7cd1f8afd7b983f",
+  "archives": [
+    {
+      "filename": "shuffle-decks.jsonl.gz",
+      "bytes": 86575968,
+      "sha256": "e06ddca239ecb24c83d44c4a2d7680b133faae94c2639c32c67f9045dc25589e",
+      "rawBytes": 366403311,
+      "rawSha256": "b6696e167f367a6c59cb83b2025840258cd91ac37b3314df3a39a55c4c72eb3f",
+      "records": 1000000
+    },
+    {
+      "filename": "shuffle-hands.jsonl.gz",
+      "bytes": 27633261,
+      "sha256": "d896c6e1e8555c1eca7b03907fe3050804e412c03ead1c6bf35b6d7412510139",
+      "rawBytes": 196293497,
+      "rawSha256": "73b7d02e9325e360e236ccec10a51042ae358214998d7b257d3b7f8bf7b37a8e",
+      "records": 1000000
+    }
+  ],
+  "pooledSha256": "27c4bc25a8edb09bb3660d7ea55abb730cbd9133cfb0b026fae8f6f8ee92a5e7",
+  "pooledTests": [
+    {
+      "name": "card-at-position-0",
+      "statistic": 45.153327999999995,
+      "pValue": 0.7039914183689822,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-1",
+      "statistic": 48.529272,
+      "pValue": 0.5723515649838911,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-2",
+      "statistic": 46.10836,
+      "pValue": 0.667908768319091,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-3",
+      "statistic": 70.87003199999998,
+      "pValue": 0.03422975021349508,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-4",
+      "statistic": 41.696888000000015,
+      "pValue": 0.8203926356252733,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-5",
+      "statistic": 67.09098399999999,
+      "pValue": 0.06481720121307233,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-6",
+      "statistic": 46.85164799999999,
+      "pValue": 0.6390486517966351,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-7",
+      "statistic": 38.523432,
+      "pValue": 0.9007726111152469,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-8",
+      "statistic": 68.292392,
+      "pValue": 0.05324724055903958,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-9",
+      "statistic": 48.69535999999999,
+      "pValue": 0.565686287896606,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-10",
+      "statistic": 47.80563999999999,
+      "pValue": 0.601303986073721,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-11",
+      "statistic": 44.80950399999999,
+      "pValue": 0.7166465436170038,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-12",
+      "statistic": 48.914384,
+      "pValue": 0.5568916470604502,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-13",
+      "statistic": 40.722408,
+      "pValue": 0.8480506589031406,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-14",
+      "statistic": 67.06768799999999,
+      "pValue": 0.06506089474723618,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-15",
+      "statistic": 63.891944,
+      "pValue": 0.10615542135924604,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-16",
+      "statistic": 51.09848799999999,
+      "pValue": 0.46978675484509624,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-17",
+      "statistic": 54.362111999999996,
+      "pValue": 0.3476881599552705,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-18",
+      "statistic": 51.114712000000004,
+      "pValue": 0.4691493465466926,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-19",
+      "statistic": 40.471248,
+      "pValue": 0.8547609876171312,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-20",
+      "statistic": 50.52295199999999,
+      "pValue": 0.4925244622035273,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-21",
+      "statistic": 43.607367999999994,
+      "pValue": 0.7592132184931988,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-22",
+      "statistic": 46.930271999999995,
+      "pValue": 0.6359638613950325,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-23",
+      "statistic": 40.001792,
+      "pValue": 0.8668325475701574,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-24",
+      "statistic": 49.69791999999999,
+      "pValue": 0.5254460236924017,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-25",
+      "statistic": 42.938544,
+      "pValue": 0.7816094501732271,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-26",
+      "statistic": 53.53052800000002,
+      "pValue": 0.3773930523363134,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-27",
+      "statistic": 77.73621599999998,
+      "pValue": 0.009319576849250187,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-28",
+      "statistic": 53.501512,
+      "pValue": 0.3784495423443886,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-29",
+      "statistic": 52.40691199999999,
+      "pValue": 0.4191902396445616,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-30",
+      "statistic": 50.757367999999985,
+      "pValue": 0.4832355053564886,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-31",
+      "statistic": 46.548904,
+      "pValue": 0.6508730502410028,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-32",
+      "statistic": 40.70036,
+      "pValue": 0.8486466969008046,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-33",
+      "statistic": 49.975704,
+      "pValue": 0.5143292363762633,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-34",
+      "statistic": 46.170759999999994,
+      "pValue": 0.6655091843634164,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-35",
+      "statistic": 45.650136,
+      "pValue": 0.6853796882532596,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-36",
+      "statistic": 69.25532800000002,
+      "pValue": 0.04528734662704947,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-37",
+      "statistic": 67.39352,
+      "pValue": 0.06172124400748325,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-38",
+      "statistic": 66.18431199999999,
+      "pValue": 0.07488210458792205,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-39",
+      "statistic": 43.22340000000001,
+      "pValue": 0.7721922009913076,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-40",
+      "statistic": 51.1066,
+      "pValue": 0.469468024054276,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-41",
+      "statistic": 59.27164,
+      "pValue": 0.19941053234474096,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-42",
+      "statistic": 55.566327999999984,
+      "pValue": 0.3068155343519743,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-43",
+      "statistic": 50.69278399999998,
+      "pValue": 0.4857911532166813,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-44",
+      "statistic": 50.556128,
+      "pValue": 0.491207724091572,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-45",
+      "statistic": 50.643696,
+      "pValue": 0.48773545978397126,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-46",
+      "statistic": 60.668776000000015,
+      "pValue": 0.1665571559704511,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-47",
+      "statistic": 55.92460799999998,
+      "pValue": 0.2951849024752085,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-48",
+      "statistic": 52.944696,
+      "pValue": 0.398966240488451,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-49",
+      "statistic": 52.56353600000001,
+      "pValue": 0.4132613702601934,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-50",
+      "statistic": 46.988304,
+      "pValue": 0.6336835473463418,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "card-at-position-51",
+      "statistic": 56.039944,
+      "pValue": 0.291494816978173,
+      "degreesOfFreedom": 51
+    },
+    {
+      "name": "nonzero-cut",
+      "statistic": 56.037308,
+      "pValue": 0.2587846608996112,
+      "degreesOfFreedom": 50
+    },
+    {
+      "name": "riffle-split-1",
+      "statistic": 7.295419203745505,
+      "pValue": 0.19958027707604217,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "riffle-split-2",
+      "statistic": 3.709882874515448,
+      "pValue": 0.5918939320265773,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "riffle-split-3",
+      "statistic": 5.502800928021251,
+      "pValue": 0.35763884667654755,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "riffle-split-4",
+      "statistic": 3.124833477652024,
+      "pValue": 0.6807471283266118,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "riffle-split-5",
+      "statistic": 1.0977874107488221,
+      "pValue": 0.9542993357163085,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "riffle-split-6",
+      "statistic": 10.889478739927466,
+      "pValue": 0.05361586696085005,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "riffle-split-7",
+      "statistic": 4.642784210246849,
+      "pValue": 0.4610095691172489,
+      "degreesOfFreedom": 5
+    },
+    {
+      "name": "seat-zero-unordered-hole-pair",
+      "statistic": 1296.8691439999964,
+      "pValue": 0.7045056888615102,
+      "degreesOfFreedom": 1325
+    },
+    {
+      "name": "consecutive-first-card-independence",
+      "statistic": 2750.4993925979697,
+      "pValue": 0.02049888915890764,
+      "degreesOfFreedom": 2601
+    }
+  ],
+  "duplicateDecks": 0,
+  "categories": {
+    "royal-flush": 36,
+    "straight-flush": 275,
+    "four-of-a-kind": 1643,
+    "full-house": 25444,
+    "flush": 30367,
+    "straight": 46090,
+    "three-of-a-kind": 48261,
+    "two-pair": 235180,
+    "one-pair": 438466,
+    "high-card": 174238
+  },
+  "batches": [
+    {
+      "index": 0,
+      "hands": 20000,
+      "flags": [],
+      "notEvaluated": [
+        "consecutive-first-card-independence"
+      ]
+    },
+    {
+      "index": 1,
+      "hands": 49000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 2,
+      "hands": 50000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 3,
+      "hands": 50000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 4,
+      "hands": 81000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 5,
+      "hands": 125000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 6,
+      "hands": 125000,
+      "flags": [
+        "card-at-position-49"
+      ],
+      "notEvaluated": []
+    },
+    {
+      "index": 7,
+      "hands": 125000,
+      "flags": [
+        "card-at-position-44"
+      ],
+      "notEvaluated": []
+    },
+    {
+      "index": 8,
+      "hands": 125000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 9,
+      "hands": 125000,
+      "flags": [],
+      "notEvaluated": []
+    },
+    {
+      "index": 10,
+      "hands": 125000,
+      "flags": [],
+      "notEvaluated": []
+    }
+  ]
+}
