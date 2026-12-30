@@ -1,0 +1,40 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check source, fixtures and failure cases
+        run: |
+          sha256sum --strict --check SHA256SUMS
+          node verify.mjs
+          node --test
+          node compare.mjs vectors.json
+          node sample.mjs 100
+      - name: Replay both pinned historical archives
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir data
+          for name in shuffle-hands.jsonl.gz shuffle-decks.jsonl.gz; do
+            curl --fail --silent --show-error --proto '=https' --proto-redir '=https' --location --max-time 180 --max-filesize 90000000 --retry 2 "https://github.com/agentcredible/open-poker-shuffle/releases/download/v1.0.1/$name" -o "data/$name"
+          done
+          node recount.mjs data/shuffle-hands.jsonl.gz
+          node study.mjs data > replay.json
+          node -e "const report = require('./replay.json'); console.log(report.totalHands, report.statisticalChecks)"
