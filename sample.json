@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "totalHands": 1000000,
+  "synthetic": true,
+  "method": "Offline Hold’em simulation. One tracked seat (seat 0) per deal, with 2, 6 or 8 seats and a rotating button. The check/call policy runs every board to the river. Together counts only hole and board cards. Positions follow deal order within each group; columns follow suits.",
+  "completedAt": "2026-11-23T18:32:00.868Z",
+  "shuffleSourceSha256": "6569d14b3ddc93ff051d939491cf35257b5940f68e87db08c7cd1f8afd7b983f",
+  "handData": {
+    "sha256": "d896c6e1e8555c1eca7b03907fe3050804e412c03ead1c6bf35b6d7412510139",
+    "bytes": 27633261,
+    "records": 1000000
+  },
+  "suits": [
+    "♠",
+    "♥",
+    "♦",
+    "♣"
+  ],
+  "counts": {
+    "hole": [
+      498846,
+      501029,
+      500031,
+      500094
+    ],
+    "board": [
+      1250819,
+      1248877,
+      1250199,
+      1250105
+    ],
+    "together": [
+      1749665,
+      1749906,
+      1750230,
+      1750199
+    ],
+    "burns": [
+      749971,
+      748722,
+      751776,
+      749531
+    ]
+  },
+  "positions": {
+    "hole": [
+      [
+        249957,
+        250365,
+        250054,
+        249624
+      ],
+      [
+        248889,
+        250664,
+        249977,
+        250470
+      ]
+    ],
+    "board": [
+      [
+        249611,
+        249521,
+        250896,
+        249972
+      ],
+      [
+        249740,
+        250236,
+        249826,
+        250198
+      ],
+      [
+        250666,
+        249856,
+        249808,
+        249670
+      ],
+      [
+        250319,
+        249562,
+        249484,
+        250635
+      ],
+      [
+        250483,
+        249702,
+        250185,
+        249630
+      ]
+    ]
+  },
+  "seats": {
+    "2": 333337,
+    "6": 333336,
+    "8": 333327
+  },
+  "statisticalChecks": {
+    "evaluated": 62,
+    "flags": [],
+    "familyAlpha": 0.01,
+    "batchesEvaluated": 11,
+    "flaggedBatches": [
+      {
+        "index": 6,
+        "flags": [
+          "card-at-position-49"
+        ]
+      },
+      {
+        "index": 7,
+        "flags": [
+          "card-at-position-44"
+        ]
+      }
+    ]
+  },
+  "caveat": "The original full-deck study flagged 0 of 62 pooled checks. Individual batches 6 and 7 flagged positions 49 and 44, respectively. This recount verifies the sample file and counts suits, not those historical tests, the randomness source or any live deal."
+}
